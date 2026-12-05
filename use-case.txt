@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+actor "Клиент" as Client
+actor "Администратор" as Admin
+
+rectangle "Простой интернет-магазин" {
+  usecase "Поиск товаров" as UC1
+  usecase "Фильтрация по категории" as UC1_ext
+  usecase "Просмотр страницы товара" as UC2
+  usecase "Добавление в корзину" as UC3
+  usecase "Управление корзиной" as UC4
+  usecase "Оформление заказа" as UC5
+  usecase "Ввод данных доставки" as UC5_inc
+  usecase "Управление товарами (CRUD)" as UC6
+  usecase "Просмотр заказов" as UC7
+  usecase "Авторизация в админ-панели" as UC_auth
+}
+
+Client --> UC1
+Client --> UC2
+Client --> UC3
+Client --> UC4
+Client --> UC5
+
+UC1 <.. UC1_ext : <<extend>>
+UC5 ..> UC5_inc : <<include>>
+
+Admin --> UC6
+Admin --> UC7
+
+UC6 ..> UC_auth : <<include>>
+UC7 ..> UC_auth : <<include>>
+@enduml
